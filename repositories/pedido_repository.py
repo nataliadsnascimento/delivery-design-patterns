@@ -187,6 +187,16 @@ class PedidoRepository:
 
         return pedido
 
+    def atualizar_status(self, pedido: Pedido) -> None:
+        if pedido.id is None:
+            raise ValueError("O pedido precisa estar salvo para atualizar o status.")
+
+        self._conexao.execute(
+            "UPDATE pedido SET status = ? WHERE id = ?",
+            (pedido.status, pedido.id),
+        )
+        self._conexao.commit()
+
     @staticmethod
     def _desembrulhar_item(item: Item) -> Tuple[Item, List[AdicionalDecorator]]:
         adicionais: List[AdicionalDecorator] = []
