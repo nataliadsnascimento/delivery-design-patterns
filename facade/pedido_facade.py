@@ -8,7 +8,7 @@ from factories.pedido_factory import (
 )
 from models.item import Item
 from models.pedido import Pedido
-from observers.notificadores import (
+from observers.observador import (
     LogSistema,
     NotificadorCliente,
     PainelCozinha,
