@@ -40,10 +40,10 @@ pytest                           # roda os testes
 
 ## Como contribuir
 
-1. `git checkout develop && git pull`
+1. `git checkout developer && git pull`
 2. `git checkout -b feature/nome-da-tarefa`
 3. Commits pequenos, ex.: `feat(strategy): adiciona frete por distancia`
-4. `git push -u origin feature/nome-da-tarefa` e abra um Pull Request para **develop**
+4. `git push -u origin feature/nome-da-tarefa` e abra um Pull Request para **developer**
 5. Peca revisao a pelo menos uma pessoa. Use `Closes #N` na descricao do PR.
 
-Nao e permitido dar push direto em `main` nem em `develop`.
+Nao e permitido dar push direto em `main` nem em `developer`.
