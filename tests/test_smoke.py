@@ -1,6 +1,15 @@
-"""Teste minimo: garante que todas as pastas do projeto sao importaveis."""
+"""Teste mínimo: garante que todas as pastas do projeto são importáveis."""
+
+import importlib
+
+import pytest
+
+PACOTES = [
+    "config", "database", "models", "factories", "adicionais",
+    "strategies", "states", "observers", "repositories", "facade",
+]
 
 
-def test_pacotes_importaveis():
-    import config, database, models, factories, adicionais  # noqa: F401
-    import strategies, states, observers, repositories, facade  # noqa: F401
+@pytest.mark.parametrize("nome", PACOTES)
+def test_pacote_importavel(nome):
+    assert importlib.import_module(nome) is not None
